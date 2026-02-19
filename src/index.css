@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 40 25% 96%;
+    --foreground: 160 30% 12%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 160 30% 12%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 160 30% 12%;
+
+    --primary: 160 40% 22%;
+    --primary-foreground: 40 30% 98%;
+
+    --secondary: 30 50% 45%;
+    --secondary-foreground: 40 30% 98%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 160 15% 40%;
+
+    --accent: 30 60% 52%;
+    --accent-foreground: 40 30% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 82%;
+    --input: 30 20% 82%;
+    --ring: 160 40% 22%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 160 30% 15%;
+    --sidebar-foreground: 40 30% 95%;
+    --sidebar-primary: 30 50% 45%;
+    --sidebar-primary-foreground: 40 30% 98%;
+    --sidebar-accent: 160 25% 20%;
+    --sidebar-accent-foreground: 40 30% 95%;
+    --sidebar-border: 160 20% 25%;
+    --sidebar-ring: 30 50% 45%;
+
+    --wood-light: 30 40% 85%;
+    --wood-medium: 30 50% 45%;
+    --wood-dark: 25 55% 30%;
+    --forest: 160 40% 22%;
+    --forest-light: 160 30% 35%;
+    --cream: 40 30% 96%;
+    --cream-dark: 40 25% 88%;
+  }
+
+  .dark {
+    --background: 160 30% 8%;
+    --foreground: 40 30% 95%;
+    --card: 160 25% 12%;
+    --card-foreground: 40 30% 95%;
+    --popover: 160 25% 12%;
+    --popover-foreground: 40 30% 95%;
+    --primary: 30 50% 50%;
+    --primary-foreground: 160 30% 8%;
+    --secondary: 160 30% 25%;
+    --secondary-foreground: 40 30% 95%;
+    --muted: 160 20% 18%;
+    --muted-foreground: 40 15% 60%;
+    --accent: 30 45% 40%;
+    --accent-foreground: 40 30% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 160 20% 20%;
+    --input: 160 20% 20%;
+    --ring: 30 50% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24;
+  }
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+  .gradient-forest {
+    background: linear-gradient(135deg, hsl(var(--forest)) 0%, hsl(var(--forest-light)) 100%);
+  }
+  .gradient-wood {
+    background: linear-gradient(135deg, hsl(var(--wood-medium)) 0%, hsl(var(--wood-dark)) 100%);
+  }
+  .text-gradient-wood {
+    background: linear-gradient(135deg, hsl(var(--wood-medium)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.6s ease-out 0.15s forwards;
+    opacity: 0;
+  }
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.6s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.6s ease-out 0.45s forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
